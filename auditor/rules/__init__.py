@@ -1,6 +1,7 @@
 """Rule registry. To add a rule: write the class, then list it here."""
 
 from auditor.rules.base import Rule
+from auditor.rules.ebs_encryption import UnencryptedEbsVolume
 from auditor.rules.ec2_open_ports import RdpOpenToWorld, SshOpenToWorld
 from auditor.rules.s3_public_access import S3BlockPublicAccess
 
@@ -10,4 +11,5 @@ def all_rules() -> list[Rule]:
         S3BlockPublicAccess(),
         SshOpenToWorld(),
         RdpOpenToWorld(),
+        UnencryptedEbsVolume(),
     ]
