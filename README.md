@@ -57,6 +57,7 @@ Testler `moto` ile sahte AWS üzerinde çalışır, gerçek hesaba dokunmaz.
 | EBS-001 | EBS diski şifrelenmemiş | HIGH | 2.2.1 |
 | IAM-001 | Root kullanıcının access key'i var | CRITICAL | 1.4 |
 | CT-001 | CloudTrail aktivite kaydı tutmuyor | HIGH | 3.1 |
+| RDS-001 | RDS veritabanı herkese açık | CRITICAL | 2.3.3 |
 
 ## Yapay zekâ kullanım beyanı
 
