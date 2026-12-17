@@ -52,6 +52,8 @@ Testler `moto` ile sahte AWS üzerinde çalışır, gerçek hesaba dokunmaz.
 | ID | Kural | Seviye | CIS |
 |---|---|---|---|
 | S3-001 | S3 bucket public erişimi engellemiyor | CRITICAL | 2.1.4 |
+| EC2-001 | Güvenlik grubu SSH (22) portunu herkese açıyor | CRITICAL | 5.2 |
+| EC2-002 | Güvenlik grubu RDP (3389) portunu herkese açıyor | CRITICAL | 5.2 |
 
 ## Yapay zekâ kullanım beyanı
 
