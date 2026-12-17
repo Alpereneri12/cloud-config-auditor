@@ -58,6 +58,7 @@ Testler `moto` ile sahte AWS üzerinde çalışır, gerçek hesaba dokunmaz.
 | IAM-001 | Root kullanıcının access key'i var | CRITICAL | 1.4 |
 | CT-001 | CloudTrail aktivite kaydı tutmuyor | HIGH | 3.1 |
 | RDS-001 | RDS veritabanı herkese açık | CRITICAL | 2.3.3 |
+| IAM-002 | IAM access key 90 günden eski | MEDIUM | 1.14 |
 
 ## Yapay zekâ kullanım beyanı
 
