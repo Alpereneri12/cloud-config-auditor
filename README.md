@@ -55,6 +55,7 @@ Testler `moto` ile sahte AWS üzerinde çalışır, gerçek hesaba dokunmaz.
 | EC2-001 | Güvenlik grubu SSH (22) portunu herkese açıyor | CRITICAL | 5.2 |
 | EC2-002 | Güvenlik grubu RDP (3389) portunu herkese açıyor | CRITICAL | 5.2 |
 | EBS-001 | EBS diski şifrelenmemiş | HIGH | 2.2.1 |
+| IAM-001 | Root kullanıcının access key'i var | HIGH | 1.4 |
 
 ## Yapay zekâ kullanım beyanı
 
