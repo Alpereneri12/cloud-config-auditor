@@ -7,7 +7,7 @@ from auditor.rules.base import Rule
 class RootAccessKeyExists(Rule):
     id = "IAM-001"
     title = "Root user has an access key"
-    severity = Severity.HIGH
+    severity = Severity.CRITICAL
     cis_ref = "CIS AWS Foundations 1.4"
     remediation = "Delete the root user's access keys and use IAM users or roles instead."
 

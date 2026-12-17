@@ -19,11 +19,11 @@ class _FakeSession:
         return self._iam
 
 
-def test_root_with_access_key_is_high_finding():
+def test_root_with_access_key_is_critical_finding():
     findings = RootAccessKeyExists().evaluate(_FakeSession(keys_present=1))
 
     assert len(findings) == 1
-    assert findings[0].severity == Severity.HIGH
+    assert findings[0].severity == Severity.CRITICAL
     assert findings[0].resource == "root user"
 
 
