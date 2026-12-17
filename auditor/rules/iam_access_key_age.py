@@ -9,6 +9,8 @@ from auditor.rules.base import Rule
 class AccessKeyTooOld(Rule):
     id = "IAM-002"
     title = "IAM access key has not been rotated"
+    # MEDIUM: an old key alone does not enable an attack. It only matters if the key
+    # leaked, and then it stays usable for as long as it is never replaced.
     severity = Severity.MEDIUM
     cis_ref = "CIS AWS Foundations 1.14"
     remediation = "Create a new access key, switch applications to it, then delete the old one."
