@@ -1,6 +1,7 @@
 """Rule registry. To add a rule: write the class, then list it here."""
 
 from auditor.rules.base import Rule
+from auditor.rules.cloudtrail_enabled import CloudTrailNotLogging
 from auditor.rules.ebs_encryption import UnencryptedEbsVolume
 from auditor.rules.ec2_open_ports import RdpOpenToWorld, SshOpenToWorld
 from auditor.rules.iam_root_access_key import RootAccessKeyExists
@@ -14,4 +15,5 @@ def all_rules() -> list[Rule]:
         RdpOpenToWorld(),
         UnencryptedEbsVolume(),
         RootAccessKeyExists(),
+        CloudTrailNotLogging(),
     ]
