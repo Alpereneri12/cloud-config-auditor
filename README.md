@@ -6,9 +6,30 @@ AWS hesabındaki riskli yapılandırmaları (herkese açık S3 bucket'ları, gen
 
 ## Mimari
 
+```mermaid
+flowchart LR
+    subgraph local["Geliştirici bilgisayarı"]
+        CLI["CLI<br/>python -m auditor"] --> ENG["Engine"]
+        ENG --> RULES["8 kural<br/>(auditor/rules)"]
+        ENG --> REP["Reporter"]
+        REP --> OUT["Konsol / JSON / HTML"]
+        TF["Terraform<br/>(testenv)"]
+    end
+
+    subgraph aws["AWS hesabı"]
+        S3["S3"]
+        EC2["EC2 güvenlik grupları"]
+        EBS["EBS diskleri"]
+        IAM["IAM"]
+        CT["CloudTrail"]
+        RDS["RDS"]
+    end
+
+    RULES -- "boto3, yalnızca okuma<br/>(cloud-auditor)" --> aws
+    TF -- "kasıtlı açık kaynaklar kurar<br/>(terraform-deployer)" --> aws
 ```
-AWS hesabı --(boto3, salt okunur)--> Rule'lar --> Engine --> Reporter (konsol / JSON)
-```
+
+İki ayrı IAM kullanıcısı vardır: tarama yapan `cloud-auditor` yalnızca okuyabilir, test ortamını kuran `terraform-deployer` geçicidir ve iş bitince silinir.
 
 | Parça | Dosya | Görev |
 |---|---|---|
@@ -35,6 +56,7 @@ Aracın IAM kullanıcısına yalnızca `SecurityAudit` ve `ViewOnlyAccess` polit
 ```bash
 python -m auditor --profile cloud-auditor
 python -m auditor --profile cloud-auditor --format json --output reports/scan.json
+python -m auditor --profile cloud-auditor --format html --output reports/scan.html
 ```
 
 Bulgu varsa çıkış kodu 1 olur (CI hattında kapı olarak kullanılabilir).
