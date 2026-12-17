@@ -9,3 +9,10 @@ __pycache__/
 .aws/
 credentials
 reports/
+
+# Terraform: provider downloads and state (state can contain account details)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
