@@ -1,0 +1,10 @@
+"""Rule registry. To add a rule: write the class, then list it here."""
+
+from auditor.rules.base import Rule
+from auditor.rules.s3_public_access import S3BlockPublicAccess
+
+
+def all_rules() -> list[Rule]:
+    return [
+        S3BlockPublicAccess(),
+    ]

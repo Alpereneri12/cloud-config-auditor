@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Never commit credentials or scan output
+.env
+*.pem
+.aws/
+credentials
+reports/

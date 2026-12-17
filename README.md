@@ -1,0 +1,58 @@
+# Cloud Config Auditor
+
+AWS hesabındaki riskli yapılandırmaları (herkese açık S3 bucket'ları, geniş izinli kullanıcılar, açık portlar vb.) CIS Benchmark kurallarına göre tarayan, bulguları risk seviyesine göre raporlayan Python aracı. Araç yalnızca **okuma** yapar, hesapta hiçbir şeyi değiştirmez.
+
+> Bu README proje ilerledikçe rapora dönüştürülecek (amaç, mimari, kurulum, sonuçlar, maliyet, yapay zekâ kullanım beyanı).
+
+## Mimari
+
+```
+AWS hesabı --(boto3, salt okunur)--> Rule'lar --> Engine --> Reporter (konsol / JSON)
+```
+
+| Parça | Dosya | Görev |
+|---|---|---|
+| Model | `auditor/models.py` | `Finding`, `Severity` |
+| Kural tabanı | `auditor/rules/base.py` | Her kuralın miras aldığı sınıf |
+| Kurallar | `auditor/rules/*.py` | Tek bir CIS kontrolü = tek bir dosya |
+| Engine | `auditor/engine.py` | Tüm kuralları çalıştırır, hatalı kuralı raporlar ama taramayı durdurmaz |
+| Reporter | `auditor/reporter.py` | Konsol ve JSON çıktısı |
+| CLI | `auditor/cli.py` | `python -m auditor` |
+
+## Kurulum
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+aws configure --profile cloud-auditor
+```
+
+Aracın IAM kullanıcısına yalnızca `SecurityAudit` ve `ViewOnlyAccess` politikaları verilir (en az yetki ilkesi). Erişim anahtarları asla depoya eklenmez.
+
+## Kullanım
+
+```bash
+python -m auditor --profile cloud-auditor
+python -m auditor --profile cloud-auditor --format json --output reports/scan.json
+```
+
+Bulgu varsa çıkış kodu 1 olur (CI hattında kapı olarak kullanılabilir).
+
+## Test
+
+```bash
+pytest
+```
+
+Testler `moto` ile sahte AWS üzerinde çalışır, gerçek hesaba dokunmaz.
+
+## Kurallar
+
+| ID | Kural | Seviye | CIS |
+|---|---|---|---|
+| S3-001 | S3 bucket public erişimi engellemiyor | CRITICAL | 2.1.4 |
+
+## Yapay zekâ kullanım beyanı
+
+_Doldurulacak._
