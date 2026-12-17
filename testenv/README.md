@@ -25,4 +25,6 @@ cd testenv
 terraform destroy   # her şeyi siler
 ```
 
-Deployer kullanıcısının yetkisi `deployer-policy.json` ile sınırlıdır (yalnızca `audit-test-*` bucket'ları, güvenlik grubu ve disk).
+Kurulumu `terraform-deployer` adlı geçici bir IAM kullanıcısı yapar (`AmazonS3FullAccess` + `AmazonEC2FullAccess`, IAM yetkisi yok). Tarama ise salt okunur `cloud-auditor` kullanıcısıyla yapılır. İş bittiğinde `terraform destroy` çalıştırılır ve deployer kullanıcısı silinir.
+
+`deployer-policy.json`, aynı işi yapan daha dar bir yetki taslağıdır. AWS konsolunda politika editörü girişi kabul etmediği için bu çalışmada kullanılmadı.
