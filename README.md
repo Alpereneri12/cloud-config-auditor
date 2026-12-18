@@ -156,7 +156,25 @@ Beklenen 4 hata ve CloudTrail eksikliği, 8 kuralın hiçbirinde hata ya da yetk
 
 ### Ekran görüntüleri
 
-[DOLDUR: AWS konsolundan alınan görüntüler buraya eklenecek: S3 bucket izinleri, güvenlik grubu kuralları, şifresiz disk, bütçe uyarısı, aracın konsol çıktısı.]
+AWS konsolundan alınan görüntüler, aracın yakaladığı hataların gerçekten hesapta var olduğunu gösterir.
+
+**S3-001:** Bucket `audit-test-open-588034873535` üzerinde "Block all public access" kapalı ve dört ayarın hiçbiri işaretli değil.
+
+![S3 Block Public Access kapalı](docs/screenshots/01-s3-block-public-access-off.jpg)
+
+**EC2-001 ve EC2-002:** `audit-test-open-admin-ports` güvenlik grubunda 22 (SSH) ve 3389 (RDP) portları `0.0.0.0/0` kaynağına açık.
+
+![Güvenlik grubu SSH ve RDP açık](docs/screenshots/02-security-group-ssh-rdp-open.jpg)
+
+**EBS-001:** `vol-00d6f0927270ed5f0` diskinin şifreleme durumu "Not encrypted".
+
+![EBS diski şifresiz](docs/screenshots/03-ebs-volume-not-encrypted.jpg)
+
+**Bütçe uyarısı:** "My Zero-Spend Budget" tanımlı ve durumu "Healthy".
+
+![Sıfır harcama bütçesi](docs/screenshots/04-budget-zero-spend-healthy.jpg)
+
+[DOLDUR: aracın konsol çıktısının ekran görüntüsünü de buraya ekleyebilirsin. `python -m auditor --profile cloud-auditor` komutunu çalıştırıp görüntü al.]
 
 ## 8. Maliyet
 
