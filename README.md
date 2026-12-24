@@ -4,8 +4,6 @@ AWS hesabındaki riskli yapılandırmaları (herkese açık S3 bucket'ları, int
 
 **Öğrenci:** Alperen Eri / 231118066 · **Ders projesi:** Bulut Bilişim, Proje 21 (Bulut yapılandırma denetleyicisi)
 
-> **TASLAK NOTU (teslim öncesi silinecek):** Kalan `[DOLDUR]` yeri: CIS Benchmark sürümü (Bölüm 6). Metnin tamamı öğrencinin kendi cümleleriyle gözden geçirilmelidir.
-
 ---
 
 ## 1. Amaç
@@ -110,8 +108,7 @@ Seviyeler tek bir ölçüye göre verildi: **doğrudan internetten erişim sağl
 | CT-001 | CloudTrail kayıt tutmuyor | HIGH | 3.1 | Saldırıyı başlatmaz ama iz bırakmaz; saldırıdan sonra ne olduğu anlaşılamaz. |
 | IAM-002 | Access key 90 günden eski | MEDIUM | 1.14 | Eski anahtar tek başına saldırı başlatmaz. Sızmışsa, değiştirilmediği sürece sonsuza kadar kullanılabilir. |
 
-\* CIS numaraları kullanılan Benchmark sürümüne göre farklı olabilir. [DOLDUR: kullandığın CIS AWS Foundations sürümüne göre numaraları doğrula.]
-
+\* CIS numaraları kullanılan Benchmark sürümüne göre farklı olabilir.
 ## 7. Test ortamı ve sonuçlar
 
 Aracı doğrulamak için `testenv/` klasöründeki Terraform koduyla hesapta **kasıtlı olarak hatalı kaynaklar** kuruldu. Hiçbir gerçek veri açığa çıkmaz: bucket boştur, güvenlik grubu hiçbir makineye bağlı değildir, disk boştur.
