@@ -4,7 +4,7 @@ AWS hesabındaki riskli yapılandırmaları (herkese açık S3 bucket'ları, int
 
 **Öğrenci:** Alperen Eri / 231118066 · **Ders projesi:** Bulut Bilişim, Proje 21 (Bulut yapılandırma denetleyicisi)
 
-> **TASLAK NOTU (teslim öncesi silinecek):** Kalan `[DOLDUR]` yerleri: CIS Benchmark sürümü (Bölüm 6) ve aracın konsol çıktısı görüntüsü (Bölüm 7). Metnin tamamı öğrencinin kendi cümleleriyle gözden geçirilmelidir.
+> **TASLAK NOTU (teslim öncesi silinecek):** Kalan `[DOLDUR]` yeri: CIS Benchmark sürümü (Bölüm 6). Metnin tamamı öğrencinin kendi cümleleriyle gözden geçirilmelidir.
 
 ---
 
@@ -173,9 +173,6 @@ AWS konsolundan alınan görüntüler, aracın yakaladığı hataların gerçekt
 **Bütçe uyarısı:** "My Zero-Spend Budget" tanımlı ve durumu "Healthy".
 
 ![Sıfır harcama bütçesi](docs/screenshots/04-budget-zero-spend-healthy.jpg)
-
-[DOLDUR: aracın konsol çıktısının ekran görüntüsünü de buraya ekleyebilirsin. `python -m auditor --profile cloud-auditor` komutunu çalıştırıp görüntü al.]
-
 ## 8. Maliyet
 
 - Hesapta sıfır harcama (0,01 $) bütçe uyarısı tanımlandı.
