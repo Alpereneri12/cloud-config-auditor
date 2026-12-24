@@ -4,7 +4,7 @@ AWS hesabındaki riskli yapılandırmaları (herkese açık S3 bucket'ları, int
 
 **Öğrenci:** Alperen Eri / 231118066 · **Ders projesi:** Bulut Bilişim, Proje 21 (Bulut yapılandırma denetleyicisi)
 
-> **TASLAK NOTU (teslim öncesi silinecek):** `[DOLDUR]` yazan yerler öğrenci tarafından doldurulacak. Metnin tamamı öğrencinin kendi cümleleriyle gözden geçirilmelidir.
+> **TASLAK NOTU (teslim öncesi silinecek):** Kalan `[DOLDUR]` yerleri: CIS Benchmark sürümü (Bölüm 6) ve aracın konsol çıktısı görüntüsü (Bölüm 7). Metnin tamamı öğrencinin kendi cümleleriyle gözden geçirilmelidir.
 
 ---
 
@@ -101,9 +101,9 @@ Seviyeler tek bir ölçüye göre verildi: **doğrudan internetten erişim sağl
 
 | ID | Kural | Seviye | CIS* | Gerekçe |
 |---|---|---|---|---|
-| S3-001 | Bucket "Block Public Access" tam açık değil | CRITICAL | 2.1.4 | Veri internetten okunabilir hâle gelebilir. [DOLDUR: kendi cümlenle] |
-| EC2-001 | SSH (22) herkese açık | CRITICAL | 5.2 | Yönetim portu doğrudan internete açık, saldırgan ek bir ön koşul olmadan deneme yapabilir. [DOLDUR] |
-| EC2-002 | RDP (3389) herkese açık | CRITICAL | 5.2 | EC2-001 ile aynı mantık. [DOLDUR] |
+| S3-001 | Bucket "Block Public Access" tam açık değil | CRITICAL | 2.1.4 | Bucket herkese açıldığında içindeki veri internetten okunabilir. Doğrudan internet erişimi sağladığı için CRITICAL. |
+| EC2-001 | SSH (22) herkese açık | CRITICAL | 5.2 | Yönetim portu doğrudan internete açık; saldırgan ek bir ön koşul olmadan şifre deneyebilir. |
+| EC2-002 | RDP (3389) herkese açık | CRITICAL | 5.2 | EC2-001 ile aynı mantık: Windows uzak masaüstü portu internete açık. |
 | IAM-001 | Root kullanıcının access key'i var | CRITICAL | 1.4 | Anahtar sızarsa saldırgan başka hiçbir şeye ihtiyaç duymadan hesabın tamamını ele geçirir ve hiçbir şey onu kısıtlamaz. |
 | RDS-001 | Veritabanı herkese açık | CRITICAL | 2.3.3 | Veritabanına internetten bağlanma denemesi yapılabilir. Zayıf şifre veya açık güvenlik grubuyla birleşince veri çalınır. Doğrudan internet erişimi sağladığı için CRITICAL. |
 | EBS-001 | Şifresiz EBS diski | HIGH | 2.2.1 | Disk veya anlık görüntüsü (snapshot) çalınır ya da yanlışlıkla paylaşılırsa veri düz metin okunur. CRITICAL değil, çünkü saldırganın önce diske ulaşması gerekir. |
@@ -180,7 +180,7 @@ AWS konsolundan alınan görüntüler, aracın yakaladığı hataların gerçekt
 
 - Hesapta sıfır harcama (0,01 $) bütçe uyarısı tanımlandı.
 - Test kaynaklarından bucket ve güvenlik grubu ücretsizdir; 1 GB'lık disk için günlük maliyet bir cent'in çok altındadır. RDS maliyeti nedeniyle kurulmadı.
-- Gerçekleşen toplam maliyet: [DOLDUR: Billing ekranından bakıp yaz].
+- Gerçekleşen maliyet: AWS'nin fatura sayfası yeni hesapta yüklenmediği için kesin tutar gösterilemedi. 18 Aralık 2026 itibarıyla sıfır harcama bütçesi "Healthy" durumundaydı, yani 0,01 $ eşiği aşılmamıştı (ekran görüntüsü Bölüm 7'de).
 
 ## 9. Güvenlik önlemleri ve sınırlılıklar
 
@@ -208,8 +208,6 @@ Teslimden sonra maliyet doğmaması için:
 - [ ] `cloud-auditor` access key'i silindi.
 
 ## 11. Yapay zekâ kullanım beyanı
-
-> [DOLDUR: Aşağıdaki taslağı kendi yaptıklarına göre düzelt.]
 
 Bu projede yapay zekâ aracı olarak **Claude (Anthropic)** kullanıldı.
 
